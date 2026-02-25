@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ BCG Heart Rate Monitor</title>
+    <meta name="description" content="Real-time heart rate monitor using MacBook accelerometer ballistocardiography">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">♥</span>
+                <span class="logo-text">BCG Heart Monitor</span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">연결 대기</span>
+            </div>
+        </header>
+
+        <!-- Main BPM Display -->
+        <section class="bpm-section">
+            <div class="bpm-card" id="bpmCard">
+                <div class="heart-container">
+                    <div class="heart-icon" id="heartIcon">❤️</div>
+                    <div class="heart-ring" id="heartRing"></div>
+                </div>
+                <div class="bpm-value-wrap">
+                    <span class="bpm-number" id="bpmNumber">--</span>
+                    <span class="bpm-unit">BPM</span>
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-label">분석 신뢰도</div>
+                    <div class="confidence-track">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <div class="confidence-value" id="confidenceValue">0%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waveform Charts -->
+        <section class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>BCG 파형</h2>
+                    <span class="chart-badge">0.8 – 3 Hz</span>
+                </div>
+                <canvas id="bcgCanvas" width="800" height="200"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>진동 파형</h2>
+                    <span class="chart-badge">실시간</span>
+                </div>
+                <canvas id="rawCanvas" width="800" height="150"></canvas>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-label">측정 샘플</span>
+                    <span class="stat-value" id="sampleCount">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔬</div>
+                <div class="stat-info">
+                    <span class="stat-label">진동 크기</span>
+                    <span class="stat-value" id="rawMagnitude">0.000 g</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <span class="stat-label">BPM 이력</span>
+                    <span class="stat-value" id="bpmAvg">-- BPM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BPM History Sparkline -->
+        <section class="history-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>BPM 이력</h2>
+                    <span class="chart-badge" id="historyCount">0개 기록</span>
+                </div>
+                <canvas id="historyCanvas" width="800" height="100"></canvas>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section" id="instructionsSection">
+            <div class="instruction-card">
+                <div class="instruction-step">
+                    <span class="step-num">1</span>
+                    <div>
+                        <h3>서버 시작</h3>
+                        <code>sudo python3 heartbeat_server.py</code>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <span class="step-num">2</span>
+                    <div>
+                        <h3>손목 위치</h3>
+                        <p>트랙패드 양쪽에 손목을 올려놓으세요</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <span class="step-num">3</span>
+                    <div>
+                        <h3>안정화 대기</h3>
+                        <p>10~20초 기다리면 심박수가 나타납니다</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>⚠️ 실험적 BCG 측정 · 의료용이 아닙니다 · apple-silicon-accelerometer 기반</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

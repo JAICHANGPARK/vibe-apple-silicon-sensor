@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasteland Rider</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <div id="start-screen">
+        <h1>WASTELAND RIDER</h1>
+        <p>Click to Start Engine</p>
+    </div>
+    <div id="ui" style="display: none;">
+        <h1 id="title">WASTELAND RIDER</h1>
+        <div id="lives">❤️❤️❤️❤️❤️</div>
+        <div id="score">SCORE: 0</div>
+        <div id="speed">SPEED: 0 km/h</div>
+        <div id="status">Connecting to sensors...</div>
+        <div id="tilt">TILT: X: 0.00 | Y: 0.00</div>
+        <div id="instructions">Tilt L/R to steer, Tilt FWD/BACK to accelerate/brake!</div>
+    </div>
+    <div id="game-over" style="display: none;">
+        <h1>WASTED</h1>
+        <div id="final-score">SCORE: 0</div>
+        <button id="restart-btn">RIDE AGAIN</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>

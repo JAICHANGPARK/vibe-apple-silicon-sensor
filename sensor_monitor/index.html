@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacBook Sensor Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sensor Monitor</h1>
+            <div id="status" class="disconnected">Disconnected</div>
+        </header>
+
+        <div class="grid">
+            <!-- Accelerometer -->
+            <div class="card" id="accel-card">
+                <div class="card-header">
+                    <h2>Accelerometer</h2>
+                    <div class="values">
+                        <span class="x">X: <span id="accel-x">0.000</span></span>
+                        <span class="y">Y: <span id="accel-y">0.000</span></span>
+                        <span class="z">Z: <span id="accel-z">0.000</span></span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="accel-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gyroscope -->
+            <div class="card" id="gyro-card">
+                <div class="card-header">
+                    <h2>Gyroscope</h2>
+                    <div class="values">
+                        <span class="x">X: <span id="gyro-x">0.000</span></span>
+                        <span class="y">Y: <span id="gyro-y">0.000</span></span>
+                        <span class="z">Z: <span id="gyro-z">0.000</span></span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="gyro-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Lid Angle -->
+            <div class="card" id="lid-card">
+                <div class="card-header">
+                    <h2>Lid Angle</h2>
+                    <div class="values">
+                        <span class="v"><span id="lid-val">0.0</span>°</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="lid-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Ambient Light -->
+            <div class="card" id="als-card">
+                <div class="card-header">
+                    <h2>Ambient Light</h2>
+                    <div class="values">
+                        <span class="v"><span id="als-val">0</span> Lux</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="als-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="monitor.js"></script>
+</body>
+
+</html>
