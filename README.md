@@ -4,14 +4,14 @@ MacBook Pro의 내장 센서를 활용한 실시간 대시보드 및 3D 레이�
 
 ## 주요 기능
 
-### 1. 📊 MacBook Sensor Monitor
+### 1. MacBook Sensor Monitor
 MacBook이 느끼는 물리적 변화를 실시간으로 시각화합니다.
 - **움직임 감지**: Accelerometer(가속도계)와 Gyroscope(자이로스코프)를 통한 실시간 기울기 및 회전 데이터 측정.
 - **리드 각도(Lid Angle)**: 화면을 덮거나 여는 각도를 정확하게 표시.
 - **조도(ALS)**: 주변 환경의 밝기를 Lux 단위로 실시간 모니터링.
 - **데이터 시각화**: Chart.js를 사용하여 부드러운 실시간 그래프 제공.
 
-### 2. 🏎️ Wasteland Rider (3D Game)
+### 2. Wasteland Rider (3D Game)
 노트북 자체를 컨트롤러로 사용하는 3D 레이싱 게임입니다.
 - **모션 컨트롤**:
     - **조향**: 노트북을 좌우로 기울여 방향 전환.
@@ -20,7 +20,7 @@ MacBook이 느끼는 물리적 변화를 실시간으로 시각화합니다.
 - **물리 엔진**: Three.js를 활용한 3D 환경 및 물리 로직 구현.
 - **시각효과**: 충돌 시 화면 플래시 및 하트 시스템 적용.
 
-### 3. 💓 Heartbeat Detector (Experimental)
+### 3. Heartbeat Detector (Experimental)
 MacBook의 가속도계를 활용하여 미세한 진동을 감지하고 심박수를 추정하는 BCG(Ballistocardiography) 방식의 실험 기능입니다.
 
 ## 기술 스택
